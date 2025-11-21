@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Group | Engineering Consultation</title>
+    <!-- Favicon for professional branding -->
+    <link rel="icon" href="engineering-favicon.ico" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom styles and animations for a more professional look */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            /* Animated gradient background for the entire page */
+            background: linear-gradient(135deg, #f8f8f8, #e0e0e0, #a9c9f7, #007bff);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Hero Section Gradient Background with Image Overlay */
+        .hero-section {
+            /* Using a darker shade of the logo's blue as the primary background overlay */
+            background: linear-gradient(rgba(17, 45, 99, 0.9), rgba(17, 45, 99, 0.9)), url('https://placehold.co/1920x1080/4a5c71/ffffff?text=Professional+Engineering'); /* Darker blue overlay on a more abstract placeholder */
+            background-size: cover;
+            background-position: center;
+            animation: heroFadeIn 1.5s ease-out forwards; /* Added hero fade-in */
+            
+            /* Modern Header Layout */
+            display: flex; /* Make it a flex container */
+            align-items: center; /* Center children vertically */
+            justify-content: center; /* Center children horizontally */
+            min-height: 550px; /* Ensure enough space for the animation and content */
+            padding: 0; /* Remove existing padding to allow absolute positioning of children */
+            position: relative; /* Essential for absolute positioning of children */
+            overflow: hidden; /* Important to clip the large PG background */
+            /* Removed side margins to make it full width */
+            margin-left: 0;
+            margin-right: 0;
+            border-radius: 0; /* Remove border radius if full width, or adjust as needed */
+            padding-left: 0;
+            padding-right: 0;
+            box-shadow: none; /* Remove shadow if it clashes with full width */
+        }
+
+        /* Frosted Glass Effect for Hero Content - now general, but `salutation-frosted-glass` handles specific header styling */
+        .frosted-glass {
+            backdrop-filter: blur(10px) saturate(180%);
+            -webkit-backdrop-filter: blur(10px) saturate(180%);
+            background-color: rgba(255, 255, 255, 0.15); /* Slightly more opaque for matte look */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+            border-radius: 1.5rem; /* Matches parent rounded-3xl approx */
+        }
+
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Poppins font for titles */
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            color: #212529; /* Dark gray from logo for main titles */
+        }
+        /* H1 in header is white, as per new design */
+        .salutation-frosted-glass h1 {
+            color: #fff;
+        }
+        h2 {
+            font-weight: 700;
+        }
+        h3 {
+            font-weight: 600;
+        }
+
+        /* Subtle Fade-in Animation for elements on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Colors for a professional palette, inspired by the Power Group logo */
+        .text-pg-primary { color: #212529; } /* Dark Gray from Logo */
+        .bg-pg-accent { background-color: #007bff; } /* Vibrant Blue from Logo */
+        .text-pg-accent { color: #007bff; }
+        .hover\:bg-pg-accent:hover { background-color: #0056b3; } /* Darker shade for hover */
+        
+        /* General Frosted matte cards */
+        .frosted-card {
+            background-color: rgba(255, 255, 255, 0.1); /* Very light translucent white */
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle white border */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Lighter shadow */
+            transition: all 0.3s ease;
+        }
+        .frosted-card:hover {
+            background-color: rgba(255, 255, 255, 0.2); /* Slightly more opaque on hover */
+            border-color: rgba(0, 123, 255, 0.5); /* Accent blue border on hover */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Increased shadow on hover */
+            transform: translateY(-5px);
+        }
+
+        /* Specific Frosted matte cards for Service Section - more prominent */
+        .frosted-service-item {
+            background-color: rgba(255, 255, 255, 0.2); /* More opaque white */
+            backdrop-filter: blur(12px); /* Increased blur */
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Slightly more visible border */
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); /* Slightly more pronounced shadow */
+            transition: all 0.3s ease;
+        }
+        .frosted-service-item:hover {
+            background-color: rgba(255, 255, 255, 0.4); /* Even more opaque on hover */
+            border-color: rgba(0, 123, 255, 0.7); /* Stronger accent blue border on hover */
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); /* More pronounced shadow on hover */
+            transform: translateY(-8px);
+        }
+
+
+        /* Stylish Underline Effect for nav links */
+        .underline-effect {
+            position: relative;
+        }
+        .underline-effect::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            display: block;
+            margin-top: 5px;
+            right: 0;
+            background: #007bff; /* Accent blue for underline */
+            transition: width 0.3s ease;
+        }
+        .underline-effect:hover::after {
+            width: 100%;
+            left: 0;
+            background: #007bff;
+        }
+
+        /* Client logos styling */
+        .client-logo-container {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+            filter: grayscale(100%); /* Start grayscale */
+            opacity: 0.7;
+        }
+        .client-logo-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 10px -3px rgba(0, 0, 0, 0.08); /* Lighter shadow */
+            filter: grayscale(0%); /* Full color on hover */
+            opacity: 1;
+        }
+
+        /* Message Box styling (modal remains same for functionality) */
+        .message-box {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1rem 2rem;
+            border-radius: 9999px; /* Rounded-full */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+        .message-box.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Mobile Menu Toggle Animation */
+        #menu-button.open > svg:first-child {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        #menu-button.open > svg:nth-child(2) {
+            opacity: 0;
+        }
+        #menu-button.open > svg:last-child {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+        #menu-button svg {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Navbar hide/show transitions */
+        .navbar-transition {
+            transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out, padding 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .navbar-hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+        .navbar-visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Back to top button */
+        #back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            z-index: 999;
+        }
+        #back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Floating company logo toggle */
+        #floating-logo-toggle {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 50px; /* Consistent size with back-to-top button */
+            height: 50px;
+            border-radius: 9999px; /* Circular shape */
+            overflow: hidden; /* Ensures image stays within circle */
+            cursor: pointer;
+            z-index: 998; /* Below back-to-top button, above regular content */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            border: 2px solid rgba(255, 255, 255, 0.5); /* Light border */
+            transform: scale(0.9); /* Slightly smaller when hidden */
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        #floating-logo-toggle.show {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1); /* Full size when shown */
+        }
+        #floating-logo-toggle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        /* Number counter animation styles */
+        .counter-container {
+            display: flex;
+            justify-content: space-around;
+            padding: 2.5rem 0; /* Slightly more padding */
+            background-color: #212529; /* Dark gray from logo background */
+            color: #fff;
+            border-radius: 1.5rem;
+            margin-top: 5rem; /* More space above */
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+        }
+        .counter-item {
+            text-align: center;
+            padding: 1rem;
+        }
+        .counter-number {
+            font-size: 3.5rem; /* Slightly larger numbers */
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+        .counter-label {
+            font-size: 1.2rem; /* Slightly larger label */
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        /* Animated PG Logo (large background element in header) */
+        .animated-pg-background {
+            font-family: 'Poppins', sans-serif;
+            font-size: 30rem; /* Kept large */
+            font-weight: 900; /* Extra bold */
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.12); /* Slightly less transparent */
+            text-shadow: 0 0 70px rgba(255, 255, 255, 0.1); /* More noticeable glow */
+            animation: pgPulse 10s ease-in-out infinite alternate; /* Gentle pulsing animation */
+            position: absolute; /* Position it absolutely within the hero section */
+            top: 50%;
+            left: 0; /* Positioned to the left */
+            transform: translate(0, -50%); /* Center vertically, align left */
+            z-index: 10; /* Below the salutation frosted glass */
+            pointer-events: none; /* Ensure it doesn't block clicks on frosted glass */
+        }
+        /* Make PG visually appear more like the logo */
+        .animated-pg-background .pg-p {
+            color: #007bff; /* Blue from the logo */
+            transform: translateX(0px); /* Adjust as needed */
+            filter: drop-shadow(0 0 10px rgba(0, 123, 255, 0.5)); /* Blue glow */
+        }
+        .animated-pg-background .pg-g {
+            color: #212529; /* Dark gray from the logo */
+            transform: translateX(0px); /* Adjust as needed */
+            filter: drop-shadow(0 0 10px rgba(33, 37, 41, 0.5)); /* Dark gray glow */
+        }
+        @media (max-width: 768px) {
+            .animated-pg-background {
+                font-size: 15rem; /* Adjust font size for smaller screens */
+                left: -20%; /* Move further left on smaller screens */
+            }
+        }
+
+
+        @keyframes pgPulse {
+            0% { transform: translate(0, -50%) scale(1); }
+            50% { transform: translate(0, -50%) scale(1.05); }
+            100% { transform: translate(0, -50%) scale(1); }
+        }
+
+
+        /* Salutation Frosted Glass Layer (central, prominent content) */
+        .salutation-frosted-glass {
+            backdrop-filter: blur(15px) saturate(180%);
+            -webkit-backdrop-filter: blur(15px) saturate(180%);
+            background-color: rgba(255, 255, 255, 0.25); /* More opaque white */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15); /* Stronger shadow for prominence */
+            z-index: 20; /* Ensure it's above the background PG */
+            position: relative; /* Allows z-index and proper flow within the flex parent */
+            padding: 2.5rem 3.5rem; /* Generous padding */
+            width: 100%; /* Make it fill the width of its parent */
+            max-width: none; /* Override any max-width from frosted-glass */
+            box-sizing: border-box; /* Include padding and border in the element's total width and height */
+            text-align: center; /* Center content within the frosted box */
+            border-radius: 1.5rem; /* Rounded corners for the frosted card */
+            
+            /* Gradient fade at the bottom */
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+        /* Color for paragraph text within the salutation frosted glass */
+        .salutation-frosted-glass p {
+            color: #f0f0f0;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+    <nav id="navbar" class="bg-white/95 backdrop-blur-lg shadow-lg sticky top-0 z-50 rounded-b-xl navbar-transition" aria-label="Main Navigation">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="#" class="flex items-center space-x-3 mobile-menu-logo-toggle" aria-label="Go to homepage">
+                    <!-- Updated logo source to pg8.jpeg -->
+                    <img src="pg8.jpeg" alt="Power Group company logo" class="h-10 w-auto rounded-full shadow-lg">
+                    <span class="text-2xl font-extrabold text-pg-primary tracking-tight">Power Group</span>
+                </a>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-600 hover:text-pg-accent transition-colors duration-200 font-medium underline-effect">About Us</a>
+                <a href="#services" class="text-gray-600 hover:text-pg-accent transition-colors duration-200 font-medium underline-effect">Services</a>
+                <a href="#projects" class="text-gray-600 hover:text-pg-accent transition-colors duration-200 font-medium underline-effect">Projects</a>
+                <a href="#contact" class="text-gray-600 hover:text-pg-accent transition-colors duration-200 font-medium underline-effect">Contact</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-button" class="text-gray-600 hover:text-pg-accent focus:outline-none flex flex-col justify-around h-8 w-8 relative" aria-label="Toggle mobile menu" aria-controls="mobile-menu" aria-expanded="false">
+                    <svg class="h-1 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16"></path>
+                    </svg>
+                    <svg class="h-1 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12h16"></path>
+                    </svg>
+                    <svg class="h-1 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md px-4 py-2 rounded-b-xl shadow-inner transition-all duration-300 ease-in-out origin-top scale-y-0 opacity-0">
+            <a href="#about" class="block py-3 text-gray-700 hover:bg-gray-100 transition-colors duration-200 rounded-lg px-2 font-medium">About Us</a>
+            <a href="#services" class="block py-3 text-gray-700 hover:bg-gray-100 transition-colors duration-200 rounded-lg px-2 font-medium">Services</a>
+            <a href="#projects" class="block py-3 text-gray-700 hover:bg-gray-100 transition-colors duration-200 rounded-lg px-2 font-medium">Projects</a>
+            <a href="#contact" class="block py-3 text-gray-700 hover:bg-gray-100 transition-colors duration-200 rounded-lg px-2 font-medium">Contact</a>
+        </div>
+    </nav>
+    
+    <main>
+        <header class="hero-section py-20 md:py-32 mt-4 fade-in relative overflow-hidden">
+            <!-- Animated PG Logo (large, subtle background element) -->
+            <div class="animated-pg-background flex items-center justify-center pointer-events-none">
+                <span class="pg-letter-bg pg-p" aria-hidden="true">P</span><span class="pg-letter-bg pg-g" aria-hidden="true">G</span>
+            </div>
+
+            <!-- Frosted Glass Layer with Salutation (central, prominent) -->
+            <div class="salutation-frosted-glass p-8 md:p-12 shadow-lg text-center relative z-20">
+                <img src="pg8.jpeg" alt="Power Group company logo" class="h-24 md:h-32 mx-auto mb-6 rounded-full shadow-md transform hover:scale-105 transition-transform duration-300">
+                <p class="text-xl md:text-3xl text-white font-light drop-shadow-lg animate-fadeIn">Welcome to</p>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-tight drop-shadow-lg animate-fadeIn delay-300">Power Group</h1>
+                <p class="text-xl md:text-2xl text-gray-100 mt-4 font-light animate-fadeIn delay-500">For Engineering Consultation</p>
+            </div>
+        </header>
+
+        <hr class="my-12 max-w-7xl mx-auto border-gray-300">
+
+        <section id="about" class="py-20 md:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                <div class="p-8 md:p-12 rounded-3xl shadow-md fade-in frosted-card">
+                    <h2 class="text-3xl md:text-4xl font-bold text-pg-primary mb-8 text-center">About Us</h2>
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h3 class="text-2xl text-pg-primary mb-4">Our Vision</h3>
+                            <p class="text-gray-600 leading-relaxed mb-6">
+                                We are guided and inspired by our vision to be the Middle East's top service provider for Mining and quarries management, Heavy mobile equipment maintenance management & electric power Generators Supplies.
+                            </p>
+                            <h3 class="text-2xl text-pg-primary mb-4">Our Mission</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                At Power Group, we strive to provide our clients the best solutions with the optimized cost. We prove our worth by pushing the limits with our extensive experience.
+                            </p>
+                        </div>
+                        <div>
+                            <img src="https://placehold.co/600x400/212529/ffffff?text=Engineering+Team" alt="Engineers reviewing construction plans" class="rounded-2xl shadow-md w-full transform hover:scale-105 transition-transform duration-300">
+                        </div>
+                    </div>
+                    <div class="mt-12 text-center fade-in">
+                        <h3 class="text-2xl text-pg-primary mb-4">Our History</h3>
+                        <p class="text-gray-600 leading-relaxed max-w-3xl mx-auto">
+                            Power Group for Engineering & consultation Services Ltd is a company built from a vast array of experienced consultants in the field of Heavy Equipment, Power-plants, Oil & Gas services, and quarries management. Most of our team are ex-Caterpillar & multinational company employees, with experience exceeding 25 years in all management positions. Our team has led mobile equipment & genset maintenance managements for more than 20 years in different positions and countries. We have wide experience in the oil & gas services field, supporting many companies like EMC and Aggreko, and great experience in quarries management & mining plan implementation.
+                        </p>
+                    </div>
+                </div>
+                <!-- Numbers Counter Section -->
+                <div class="counter-container fade-in">
+                    <div class="counter-item">
+                        <div class="counter-number" data-target="25">0</div>
+                        <div class="counter-label">Years of Experience</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" data-target="90">0</div>
+                        <div class="counter-label">Avg. Availability %</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" data-target="10">0</div>
+                        <div class="counter-label">M EGP Saved</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-12 max-w-7xl mx-auto border-gray-300">
+
+        <section id="services" class="py-20 md:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-pg-primary mb-12 text-center fade-in">Our Services</h2>
+                <div class="p-8 md:p-12 rounded-3xl shadow-md fade-in frosted-card"> <!-- Parent container for frosted effect -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="p-8 rounded-2xl shadow-md fade-in frosted-service-item">
+                            <div class="flex items-center justify-center h-16 w-16 bg-blue-100 text-pg-accent rounded-full mb-6">
+                                <i class="fas fa-industry text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl text-pg-primary mb-4">Mining & Quarries Management</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                We plan, arrange, and supervise mine and quarry works, perform safety checks, and plan activities to ensure a safe and efficient operation.
+                            </p>
+                        </div>
+                        <div class="p-8 rounded-2xl shadow-md fade-in frosted-service-item">
+                            <div class="flex items-center justify-center h-16 w-16 bg-blue-100 text-pg-accent rounded-full mb-6">
+                                <i class="fas fa-wrench text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl text-pg-primary mb-4">Maintenance Service</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                We provide mechanical & electrical maintenance for all types of heavy mobile equipment, diesel & gas gen-sets with warranty, either in-house or at your site, ensuring stable and reliable equipment and power supply.
+                            </p>
+                        </div>
+                        <div class="p-8 rounded-2xl shadow-md fade-in frosted-service-item">
+                            <div class="flex items-center justify-center h-16 w-16 bg-blue-100 text-pg-accent rounded-full mb-6">
+                                <i class="fas fa-tasks text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl text-pg-primary mb-4">Maintenance Management & Engineering Consultation</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Through in-depth maintenance surveys, we design and implement planned corrective, preventative, predictive, and proactive maintenance programs to ensure high equipment availability and smooth operations.
+                            </p>
+                        </div>
+                        <div class="p-8 rounded-2xl shadow-md fade-in frosted-service-item">
+                            <div class="flex items-center justify-center h-16 w-16 bg-blue-100 text-pg-accent rounded-full mb-6">
+                                <i class="fas fa-chalkboard-teacher text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl text-pg-primary mb-4">Training & Development Programs</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                We offer specialized training programs in cooperation with a heavy equipment training center, developing human capital, which we believe is a company's most important asset.
+                            </p>
+                        </div>
+                        <div class="p-8 rounded-2xl shadow-md fade-in frosted-service-item">
+                            <div class="flex items-center justify-center h-16 w-16 bg-blue-100 text-pg-accent rounded-full mb-6">
+                                <i class="fas fa-truck-loading text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl text-pg-primary mb-4">Supply Chain Management</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                We supply a wide range of genuine and OEM spare parts (consumables to overhauling kits), including filters, and various types of generators, earth-moving, and material handling equipment.
+                            </p>
+                        </div>
+                        <div class="p-8 rounded-2xl shadow-md fade-in frosted-service-item">
+                            <div class="flex items-center justify-center h-16 w-16 bg-blue-100 text-pg-accent rounded-full mb-6">
+                                <i class="fas fa-handshake text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl text-pg-primary mb-4">Renting & Operation Equipment</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                We manage rental contracts for a variety of equipment and generators for oil and gas service companies, ensuring high availability and seamless operation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-12 max-w-7xl mx-auto border-gray-300">
+
+        <section id="projects" class="py-20 md:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-pg-primary mb-12 text-center fade-in">Past Experience & Projects</h2>
+                <div class="p-8 md:p-12 rounded-3xl shadow-md fade-in frosted-card"> <!-- Applied frosted-card here as parent container -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="p-8 rounded-2xl shadow-md frosted-card fade-in">
+                            <h3 class="text-xl text-pg-primary mb-4">Lafarge Cement Fleet Maintenance</h3>
+                            <p class="text-gray-600 mb-4">
+                                Led the fleet maintenance team of Lafarge Cement Egypt, achieving a yearly equipment availability exceeding 90% and meeting production requirements with minimum running cost.
+                            </p>
+                        </div>
+                        <div class="p-8 rounded-2xl shadow-md frosted-card fade-in">
+                            <h3 class="text-xl text-pg-primary mb-4">In-House Equipment Rebuilds</h3>
+                            <p class="text-gray-600 mb-4">
+                                Successfully performed in-house complete rebuilds for a wheel loader (992G) and two dump trucks (777D), resulting in savings of 10.5M EGP compared to dealer offers.
+                            </p>
+                        </div>
+                        <div class="p-8 rounded-2xl shadow-md frosted-card fade-in">
+                            <h3 class="text-xl text-pg-primary mb-4">Maintenance Management System Implementation</h3>
+                            <p class="text-gray-600 mb-4">
+                                Implemented a total maintenance management system for a cement company's quarries fleet, significantly increasing heavy equipment availability from 65% to 89%.
+                            </p>
+                        </div>
+                        <div class="p-8 rounded-2xl shadow-md frosted-card fade-in">
+                            <h3 class="text-xl text-pg-primary mb-4">Oil & Gas Maintenance Contracts</h3>
+                            <p class="text-gray-600 mb-4">
+                                Managed maintenance contracts for various oil and gas service companies in Egypt, ensuring equipment availability exceeded 98% through site operation, maintenance, and comprehensive overhauling.
+                            </p>
+                        </div>
+                         <div class="p-8 rounded-2xl shadow-md frosted-card fade-in">
+                            <h3 class="text-xl text-pg-primary mb-4">Diesel Genset PM & Operations</h3>
+                            <p class="text-gray-600 mb-4">
+                                Controlled Preventive Maintenance (PM) and operations for 8 diesel gen-sets (1.5 MVA each) used for cement kilns stand-by operation, ensuring reliable power supply.
+                            </p>
+                        </div>
+                        <div class="p-8 rounded-2xl shadow-md frosted-card fade-in">
+                            <h3 class="text-xl text-pg-primary mb-4">Rental Generators & Equipment Contracts</h3>
+                            <p class="text-gray-600 mb-4">
+                                Managed rental generator and equipment contracts for numerous oil and gas service companies, consistently achieving and exceeding availability goals of over 98%.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 text-center p-8 rounded-2xl shadow-md fade-in frosted-card">
+                    <h3 class="text-2xl md:text-3xl font-bold text-pg-primary mb-8">Our Valued Clients</h3>
+                    <p class="text-gray-600 mb-8 max-w-2xl mx-auto">We're proud to have partnered with industry leaders across multiple sectors, ensuring operational excellence and strategic advantage.</p>
+                    <div class="flex flex-wrap justify-center items-center gap-8 p-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm flex items-center justify-center h-24 w-48 client-logo-container">
+                            <img src="https://placehold.co/150x75/f8f8f8/212529?text=Lafarge+Cement" alt="Lafarge Cement Egypt logo" class="object-contain h-full w-full" onerror="this.onerror=null;this.src='https://placehold.co/150x75/f8f8f8/212529?text=Lafarge+Cement';">
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm flex items-center justify-center h-24 w-48 client-logo-container">
+                            <img src="https://placehold.co/150x75/f8f8f8/212529?text=Egyptian+Maintenance" alt="Egyptian Maintenance Company logo" class="object-contain h-full w-full" onerror="this.onerror=null;this.src='https://placehold.co/150x75/f8f8f8/212529?text=Egyptian+Maintenance';">
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm flex items-center justify-center h-24 w-48 client-logo-container">
+                            <img src="https://placehold.co/150x75/f8f8f8/212529?text=Aggreko" alt="Aggreko company logo" class="object-contain h-full w-full" onerror="this.onerror=null;this.src='https://placehold.co/150x75/f8f8f8/212529?text=Aggreko';">
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm flex items-center justify-center h-24 w-48 client-logo-container">
+                            <img src="https://placehold.co/150x75/f8f8f8/212529?text=Driller" alt="Driller company logo" class="object-contain h-full w-full" onerror="this.onerror=null;this.src='https://placehold.co/150x75/f8f8f8/212529?text=Driller';">
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm flex items-center justify-center h-24 w-48 client-logo-container">
+                            <img src="https://placehold.co/150x75/f8f8f8/212529?text=Lafarge+Ready+Mix" alt="Lafarge Ready mix company logo" class="object-contain h-full w-full" onerror="this.onerror=null;this.src='https://placehold.co/150x75/f8f8f8/212529?text=Lafarge+Ready+Mix';">
+                        </div>
+                         <div class="bg-white p-4 rounded-lg shadow-sm flex items-center justify-center h-24 w-48 client-logo-container">
+                            <img src="https://placehold.co/150x75/f8f8f8/212529?text=Lafarge+Iraq" alt="Lafarge Cement Iraq logo" class="object-contain h-full w-full" onerror="this.onerror=null;this.src='https://placehold.co/150x75/f8f8f8/212529?text=Lafarge+Iraq';">
+                        </div>
+                         <div class="bg-white p-4 rounded-lg shadow-sm flex items-center justify-center h-24 w-48 client-logo-container">
+                            <img src="https://placehold.co/150x75/f8f8f8/212529?text=Lafarge+Algeria" alt="Lafarge Cement Algeria logo" class="object-contain h-full w-full" onerror="this.onerror=null;this.src='https://placehold.co/150x75/f8f8f8/212529?text=Lafarge+Algeria';">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-12 max-w-7xl mx-auto border-gray-300">
+
+        <section id="contact" class="py-20 md:py-24"> <!-- Removed bg-gray-100 -->
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                <div class="p-8 md:p-12 rounded-3xl shadow-md text-center fade-in frosted-card">
+                    <h2 class="text-3xl md:text-4xl font-bold text-pg-primary mb-8">Contact Us</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                        <div class="p-6 rounded-2xl shadow-sm bg-gray-50 flex flex-col justify-center items-start fade-in frosted-card">
+                            <h3 class="text-xl text-pg-primary mb-2">Our Office</h3>
+                            <p class="text-gray-600 leading-relaxed mb-4 flex items-center"><i class="fas fa-map-marker-alt text-pg-accent mr-3"></i>Building 16-62th neighborhood, 10th of Ramadan city - Alsharkia governorate, Egypt</p>
+                            <h3 class="text-xl text-pg-primary mb-2">Phone Numbers</h3>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                <i class="fas fa-phone-alt text-pg-accent mr-3"></i>+201103390316<br>
+                                <i class="fas fa-phone-alt text-pg-accent mr-3"></i>+201103390319<br>
+                                <i class="fas fa-phone-alt text-pg-accent mr-3"></i>+201103390317
+                            </p>
+                            <h3 class="text-xl text-pg-primary mb-2">Email Address</h3>
+                            <p class="text-gray-600 leading-relaxed"><a href="mailto:admin@powergroup.email" class="text-pg-accent hover:underline flex items-center"><i class="fas fa-envelope text-pg-accent mr-3"></i>admin@powergroup.email</a></p>
+                        </div>
+                        <div class="p-6 rounded-2xl shadow-sm bg-gray-50 flex flex-col justify-center items-start fade-in frosted-card">
+                            <h3 class="text-xl text-pg-primary mb-4 text-center w-full">Send Us a Message</h3>
+                            <form id="contact-form" class="w-full">
+                                <div class="mb-4">
+                                    <label for="name" class="sr-only">Name</label>
+                                    <input type="text" id="name" name="name" placeholder="Your Name" class="w-full p-3 rounded-lg border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-pg-accent transition-colors duration-200" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="email" class="sr-only">Email</label>
+                                    <input type="email" id="email" name="email" placeholder="Your Email" class="w-full p-3 rounded-lg border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-pg-accent transition-colors duration-200" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="message" class="sr-only">Message</label>
+                                    <textarea id="message" name="message" rows="4" placeholder="Your Message" class="w-full p-3 rounded-lg border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-pg-accent transition-colors duration-200" required></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-pg-accent text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-blue-600 transition-colors duration-200 transform hover:scale-105">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-300 py-8 rounded-t-3xl mx-4 md:mx-auto max-w-7xl">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Power Group. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="bg-pg-accent text-white p-3 rounded-full shadow-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- Floating Company Logo Toggle -->
+    <div id="floating-logo-toggle">
+        <img src="pg8.jpeg" alt="Power Group Logo">
+    </div>
+
+    <!-- Message Box (now a modal for better user experience) -->
+    <div id="message-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white p-8 rounded-lg shadow-xl max-w-sm w-full text-center">
+            <h3 id="modal-title" class="text-xl font-bold text-pg-primary mb-4"></h3>
+            <p id="modal-message" class="text-gray-700 mb-6"></p>
+            <button id="modal-close" class="bg-pg-accent text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-600 transition-colors">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+                // Close mobile menu if open
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    menuButton.classList.remove('open');
+                    menuButton.setAttribute('aria-expanded', 'false');
+                    mobileMenu.style.transform = 'scaleY(0)';
+                    mobileMenu.style.opacity = '0';
+                }
+            });
+        });
+
+        // Mobile menu toggle with aria attributes and animation
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuLogoToggle = document.querySelector('.mobile-menu-logo-toggle');
+
+        function toggleMobileMenu() {
+            const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+            menuButton.setAttribute('aria-expanded', !isExpanded);
+            menuButton.classList.toggle('open');
+            mobileMenu.classList.toggle('hidden');
+            if (!mobileMenu.classList.contains('hidden')) {
+                setTimeout(() => {
+                    mobileMenu.style.transform = 'scaleY(1)';
+                    mobileMenu.style.opacity = '1';
+                }, 10);
+            } else {
+                mobileMenu.style.transform = 'scaleY(0)';
+                mobileMenu.style.opacity = '0';
+            }
+        }
+
+        menuButton.addEventListener('click', toggleMobileMenu);
+
+        // Logo as menu toggle on mobile only
+        mobileMenuLogoToggle.addEventListener('click', (e) => {
+            // Only toggle if on mobile view (menu button is visible)
+            if (window.getComputedStyle(menuButton).display !== 'none') {
+                e.preventDefault(); // Prevent default scroll to top for logo click on mobile
+                toggleMobileMenu();
+            }
+        });
+
+        // Intersection Observer for scroll-based fade-in animations
+        const fadeInElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Stop observing once visible if it's a one-time animation
+                    // observer.unobserve(entry.target);
+                } else {
+                    // Optional: remove is-visible class if you want elements to fade out when scrolled away
+                    // entry.target.classList.remove('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        fadeInElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Navbar hide/show on scroll and floating logo toggle
+        let lastScrollY = window.scrollY;
+        const navbar = document.getElementById('navbar'); /* Changed to getElementById */
+        const floatingLogo = document.getElementById('floating-logo-toggle');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > lastScrollY && window.scrollY > navbar.offsetHeight) {
+                // Scrolling Down and past the navbar height
+                navbar.classList.add('navbar-hidden');
+                navbar.classList.remove('navbar-visible');
+                floatingLogo.classList.add('show'); // Show floating logo when navbar hides
+            } else if (window.scrollY < lastScrollY) {
+                // Scrolling Up
+                navbar.classList.remove('navbar-hidden');
+                navbar.classList.add('navbar-visible');
+                floatingLogo.classList.remove('show'); // Hide floating logo when navbar appears
+            }
+
+            // Existing navbar shrink/shadow logic
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+
+            lastScrollY = window.scrollY;
+        });
+
+        // Click handler for the floating logo
+        floatingLogo.addEventListener('click', () => {
+            navbar.classList.remove('navbar-hidden');
+            navbar.classList.add('navbar-visible');
+            floatingLogo.classList.remove('show');
+            // Scroll to top when floating logo is clicked (optional, but good for menu icon)
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            // Also open mobile menu if on mobile and it's currently hidden
+            if (window.getComputedStyle(menuButton).display !== 'none' && mobileMenu.classList.contains('hidden')) {
+                toggleMobileMenu(); // Re-use existing toggle function
+            }
+        });
+
+        // Ensure navbar is visible and floating logo is hidden on initial load if not scrolled
+        window.onload = () => {
+            navbar.classList.add('navbar-visible');
+            floatingLogo.classList.remove('show'); // Ensure hidden on load
+        };
+
+
+        // Form submission handler with modal
+        const contactForm = document.getElementById('contact-form');
+        const messageModal = document.getElementById('message-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalCloseButton = document.getElementById('modal-close');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Prevent default form submission
+            
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+
+            if (!nameInput.value || !emailInput.value || !messageInput.value) {
+                modalTitle.textContent = "Validation Error";
+                modalMessage.textContent = "Please fill in all required fields.";
+                messageModal.classList.remove('hidden');
+                return; 
+            }
+
+            const formData = new FormData(contactForm);
+            const name = formData.get('name');
+            
+            modalTitle.textContent = "Message Sent!";
+            modalMessage.textContent = `Thank you, ${name}! Your message has been sent successfully. We will get back to you shortly.`;
+            messageModal.classList.remove('hidden'); // Show the modal
+
+            contactForm.reset(); // Clear the form fields
+        });
+
+        modalCloseButton.addEventListener('click', () => {
+            messageModal.classList.add('hidden'); // Hide the modal
+        });
+
+        // Number counter animation
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.counter-number');
+                    counters.forEach(counter => {
+                        const target = +counter.dataset.target;
+                        let current = 0;
+                        const increment = target / 200; // Adjust for speed
+
+                        const updateCounter = () => {
+                            if (current < target) {
+                                current += increment;
+                                counter.textContent = Math.ceil(current);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = target;
+                            }
+                        };
+                        updateCounter();
+                    });
+                    observer.unobserve(entry.target); // Stop observing after animation
+                }
+            });
+        }, {
+            threshold: 0.5 // Trigger when 50% of the element is visible
+        });
+
+        const counterSection = document.querySelector('.counter-container');
+        if (counterSection) {
+            counterObserver.observe(counterSection);
+        }
+    </script>
+</body>
+</html>
